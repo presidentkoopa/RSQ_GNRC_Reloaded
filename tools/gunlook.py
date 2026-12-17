@@ -159,12 +159,12 @@ def rest_frame(m):
     return bf
 
 
-def sample_mesh(m, q, imgs, pal, reg):
+def sample_mesh(m, q, imgs, pal, reg, glass=()):
     """every surface of the mesh in cubes of q units: (surfaces out, faces)"""
     surfs_out = []; total = 0; r = rest_frame(m); arrs = [np.asarray(im, dtype=float) for im in imgs]
     for si, s in enumerate(m['surfs']):
         X = np.asarray(s['xyz']); rigid = all(np.abs(X[0] @ R.T + t - X[k]).max() < RIGID_TOL for k in range(1, len(X)) for R, t in [kabsch(X[0], X[k])])
-        if not rigid or len(s['tris']) == 0:
+        if not rigid or len(s["tris"]) == 0 or si in glass:
             surfs_out.append(dict(s, keep=True)); continue
         acc = {}
         st = np.asarray(s['st'])
@@ -231,6 +231,19 @@ def sample_mesh(m, q, imgs, pal, reg):
 
 
 # ------------------------------------------------------------------------------------------------ the pass
+def glass_of(tree):
+    """(mesh, surface) pairs a block skins with a scope glass: kept as they are in the twin (rsq/scope_real.zs swaps the
+    glass surface's skin to the scope's camera picture, which needs the surface's own texture coordinates)"""
+    out = set()
+    for f in glob.glob(os.path.join(tree, 'MODELDEF.*')):
+        for m in re.finditer(r'Model\s+\S+\s*\{(.*?)\n\}', open(f).read(), re.S):
+            b = m.group(1); p = re.search(r'Path\s+"([^"]+)"', b); p = p.group(1) if p else ''
+            models = dict(re.findall(r'^\s*Model\s+(\d+)\s+"([^"]+)"', b, re.M))
+            for i, surf, sk in re.findall(r'^\s*SurfaceSkin\s+(\d+)\s+(\d+)\s+"([^"]+)"', b, re.M):
+                if 'scope_glass' in sk.lower() and i in models: out.add(((p + '/' + models[i]).lstrip('/'), int(surf)))
+    return out
+
+
 def textures_of(tree):
     """mesh -> the textures MODELDEF draws it with (its own: Skin / SurfaceSkin, never rsr_clear)"""
     use = {}
@@ -244,7 +257,7 @@ def textures_of(tree):
                 names = [s for j, s in re.findall(r'^\s*Skin\s+(\d+)\s+"([^"]+)"', b, re.M) if j == i]
                 names += [s for j, _, s in re.findall(r'^\s*SurfaceSkin\s+(\d+)\s+(\d+)\s+"([^"]+)"', b, re.M) if j == i]
                 for s in names:
-                    if 'rsr_clear' in s.lower(): continue
+                    if 'rsr_clear' in s.lower() or 'scope_glass' in s.lower(): continue	# the glass: not ours (glass_of)
                     use.setdefault(key, set()).add(os.path.join(p, s).lstrip('/'))
     return {k: sorted(v) for k, v in use.items()}
 
@@ -255,7 +268,8 @@ def restore(tree, state):
         p = os.path.join(tree, tex); im = Image.open(p); im.crop((0, 0, im.size[0], H)).save(p)
     for mesh, k in state.get('uvscale', {}).items():
         p = os.path.join(tree, mesh); m = md3io.read(p); m['path'] = p
-        surfs = [dict(s, st=np.asarray(s['st']) * np.array([1.0, 1.0 / k])) for s in m['surfs']]
+        keep = set(state.get('meshes', {}).get(mesh, {}).get('glass', []))
+        surfs = [dict(s, st=np.asarray(s['st']) * np.array([1.0, 1.0 if i in keep else 1.0 / k])) for i, s in enumerate(m['surfs'])]
         write_md3(p, m, surfs)
     for tex, (w, h) in state.get('upscaled', {}).items():
         p = os.path.join(tree, tex); Image.open(p).resize((w, h), Image.NEAREST).save(p)
@@ -265,7 +279,7 @@ def run(tree, note=lambda s: print(s, flush=True)):
     sp = os.path.join(tree, STATE)
     if os.path.exists(sp):
         restore(tree, json.load(open(sp))); os.remove(sp); note('gunlook: the previous pass undone')
-    uses = textures_of(tree)
+    uses = textures_of(tree); glass = glass_of(tree)
     state = dict(heights={}, uvscale={}, upscaled={}, meshes={})
     # 1. sample every mesh's every surface into cubes; a cell's key is its colours in each of the mesh's textures
     groups = {}		# textures tuple -> {key: cell id}
@@ -278,11 +292,11 @@ def run(tree, note=lambda s: print(s, flush=True)):
         imgs = [Image.open(os.path.join(tree, t)).convert('RGBA') for t in texs]
         m = md3io.read(p); m['path'] = p
         X0 = np.concatenate([s['xyz'][0] for s in m['surfs']]); length = np.ptp(X0[:, 0])
-        nF = len(m['frames']); qcm = Q_CM
+        nF = len(m['frames']); qcm = Q_CM; gl = {sf for ms, sf in glass if ms == mesh}
         reg = groups.setdefault(texs, {})
         for attempt in range(3):
             trial = dict(reg)
-            surfs_out, faces, rest = sample_mesh(m, length / (real_cm / qcm), imgs, pal, trial)
+            surfs_out, faces, rest = sample_mesh(m, length / (real_cm / qcm), imgs, pal, trial, gl)
             if faces * 4 * nF <= BUDGET: break
             qcm *= math.sqrt(faces * 4 * nF / BUDGET) * 1.05
             note('gunlook: %-40s %d faces x %d frames is over the budget: cubes of %.1f mm' % (mesh, faces, nF, qcm * 10))
@@ -290,7 +304,7 @@ def run(tree, note=lambda s: print(s, flush=True)):
         sizes[mesh] = round(qcm * 10, 2); rests[mesh] = rest
         # kept on disk, not in memory, until the strips are laid out (the whole set at once does not fit beside other work)
         tmpf = os.path.join(TMP, mesh.replace('/', '__') + '.pkl')
-        pickle.dump((surfs_out, texs, slot), open(tmpf, 'wb')); built[mesh] = tmpf
+        pickle.dump((surfs_out, texs, slot, sorted(gl)), open(tmpf, 'wb')); built[mesh] = tmpf
         note('gunlook: %-40s sampled, %d surfaces' % (mesh, len(surfs_out)))
         surfs_out = None; gc.collect()
     # 2. the strips under each texture, and where each cell is
@@ -312,14 +326,14 @@ def run(tree, note=lambda s: print(s, flush=True)):
     os.makedirs(os.path.join(tree, CUBE_DIR), exist_ok=True)
     total = {}
     for mesh, tmpf in built.items():
-        surfs_out, texs, slot = pickle.load(open(tmpf, 'rb'))
+        surfs_out, texs, slot, gl = pickle.load(open(tmpf, 'rb'))
         m = md3io.read(os.path.join(tree, mesh)); m['path'] = os.path.join(tree, mesh)
         W, H, h, per = strip_of[texs[0]]
         for t in texs[1:]:
             if strip_of[t][2] * strip_of[texs[0]][1] != strip_of[t][1] * h and False: pass
         k = H / (H + h)
         out = []; faces = 0
-        orig = [dict(s, st=np.asarray(s['st']) * np.array([1.0, k])) for s in m['surfs']]
+        orig = [dict(s, st=np.asarray(s['st']) * np.array([1.0, 1.0 if i in gl else k])) for i, s in enumerate(m['surfs'])]
         for s, o in zip(surfs_out, orig):
             if s.get('keep'): out.append(dict(o, xyz=np.asarray(o['xyz']), nrm=np.asarray(o['nrm']))); continue
             st = np.array([(((c % per) * 4 + 2) / W, (H + (c // per) * 4 + 2) / (H + h)) for c in s['cells']])
@@ -328,7 +342,7 @@ def run(tree, note=lambda s: print(s, flush=True)):
         write_md3(twin, m, out)
         write_md3(os.path.join(tree, mesh), m, orig)
         state['uvscale'][mesh] = k
-        state['meshes'][mesh] = dict(twin=os.path.relpath(twin, tree), slot=slot, faces=faces, frames=len(m['frames']), rest=rests[mesh], cube_mm=sizes[mesh], textures=list(texs))
+        state['meshes'][mesh] = dict(twin=os.path.relpath(twin, tree), slot=slot, faces=faces, frames=len(m['frames']), rest=rests[mesh], cube_mm=sizes[mesh], textures=list(texs), glass=list(gl))
         total[mesh] = faces
         note('gunlook: %-40s twin %6d faces x %2d frames, cubes %.1f mm' % (mesh, faces, len(m['frames']), sizes[mesh]))
     for mesh, slot in assign(tree, list(state['meshes'])).items(): state['meshes'][mesh]['slot'] = slot
@@ -399,9 +413,17 @@ def zscript(tree, state, pairs, note=print):
         rows.append('\t\tcase %d: c = \'%s\'; s = %d; p = "%s"; m = \'%s\'; return;' % (len(rows), cls, slot, os.path.dirname(twin), os.path.basename(twin)))
     z = ('// GENERATED by tools/gunlook.py: every actor class and model slot that draws a gun mesh, and that mesh\'s cube twin.\n'
          'class %sGunLookTable\n{\n\tstatic int Count() { return %d; }\n'
-         '\tstatic void Row(int i, out Name c, out int s, out String p, out Name m)\n\t{\n\t\tc = \'None\'; s = 0; p = ""; m = \'None\';\n\t\tswitch (i)\n\t\t{\n%s\n\t\t}\n\t}\n}\n') % (PREFIX + '_', len(rows), '\n'.join(rows))
+         '\t// the slot of the mesh with a scope glass, for rsq/scope_real.zs (the glass surface\'s skin is swapped there)\n'
+         '\tstatic int GlassSlot(Name cls, int fallback)\n\t{\n%s\t\treturn fallback;\n\t}\n'
+         '\tstatic void Row(int i, out Name c, out int s, out String p, out Name m)\n\t{\n\t\tc = \'None\'; s = 0; p = ""; m = \'None\';\n\t\tswitch (i)\n\t\t{\n%s\n\t\t}\n\t}\n}\n') % (PREFIX + '_', len(rows), ''.join('\t\tif (cls == \'%s\') return %d;\n' % (c, sl) for c, sl in sorted({(c, sl) for c, sl, ms in pairs if state['meshes'][ms].get('glass')})), '\n'.join(rows))
     open(os.path.join(tree, ZDIR, 'gunlook_table.zs'), 'w').write(z)
-    note('gunlook: %d table rows' % len(rows))
+    # the live scope swaps the glass surface's skin on the gun's own model slot, which is the mesh's slot now
+    sc = os.path.join(tree, 'zscript/rsq/scope_real.zs')
+    if os.path.exists(sc):
+        t = open(sc).read()
+        t2 = re.sub(r"w\.A_ChangeModel\('None', (?:0|\w+_GunLookTable\.\w+\(w\.GetClassName\(\), 0\)), \"\", 'None', surface,",
+                    "w.A_ChangeModel('None', %s_GunLookTable.GlassSlot(w.GetClassName(), 0), \"\", 'None', surface," % PREFIX, t)
+        if t2 != t: open(sc, 'w').write(t2); note("gunlook: rsq/scope_real.zs swaps the glass on the gun's own slot")
 
 
 if __name__ == '__main__':
