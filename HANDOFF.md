@@ -1,5 +1,18 @@
 # GNRC_Reloaded handoff (2026-12-17)
 
+## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
+- IN PROGRESS: Lego look for the fists, Chainsaw, both grenades (models/bd/Grenade, models/rsqgn) in tools/gunlook_cfg.py;
+  tools/gunlook.py now fits each surface's move with an affine fit from the surface's largest frame, so parts that hide by
+  shrinking (the grenade's ring and button) go Lego too. out/tree was wiped by a failed build.py (it clears the tree, then
+  needs GNRC's parent at RSQGW_INPUTS/gnrc or /home/claude/src/gnrc, which is not on this machine) and was restored from
+  pk3/GNRC_Reloaded_1.0.1.pk3 (unpack with Python: LZMA models). The Gun Look step alone runs on a copy:
+  `python3 tools/gunlook_only.py /tmp/gnrc_tree`. Then `python3 tools/mdcheck.py <tree>` (one model per slot, highest slot last,
+  every file present), pack with build.py's pack() (models LZMA), deliver as GNRC_Reloaded_1.0.2.pk3, copy the tree back
+  to out/tree, commit.
+- The kick's boot and the hands are not Lego: they wait for the cube hands (RS_Avatar VOXEL_HANDS.md).
+- Engine launches need the owner's word each time (owner 2026-12-17: "code fixes only"; auto mode blocked a launch). Ask
+  for one batched load check, then build the pk3 and deliver to C:\Users\Command\Desktop\WEAPONTEST.
+
 State: GNRC_Reloaded 1.0 as released (pk3/GNRC_Reloaded_1.0.pk3, the set folder's pack files = the last suite-passed tree),
 plus GUN LOOK built and wired in tools/ and src/, and applied to out/tree (not committed: out/ is the build's). Not yet in a
 pk3: the owner's rule (no rig launch without his permission, 2026-12-17 07:13Z) came before the suite could run.
