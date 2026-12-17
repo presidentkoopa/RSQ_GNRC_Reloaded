@@ -5,7 +5,7 @@
 <a name="contents"></a>
 <p align="center"><img src="../../design/readme_art/cards/gnrc_armoury.png" alt="Every weapon in the set, by slot"></p>
 
-<p align="center"><a href="#install"><b>Install</b></a> &middot; <a href="#the-guns"><b>The guns</b></a> &middot; <a href="#reloading"><b>Reloading</b></a> &middot; <a href="#in-vr"><b>In VR</b></a> &middot; <a href="#options">Options</a> &middot; <a href="#keys">Keys</a> &middot; <a href="#with-the-rsq-series">With the RSQ series</a> &middot; <a href="#status">Status</a> &middot; <a href="#credits">Credits</a></p>
+<p align="center"><a href="#install"><b>Install</b></a> &middot; <a href="#the-guns"><b>The guns</b></a> &middot; <a href="#reloading"><b>Reloading</b></a> &middot; <a href="#in-vr"><b>In VR</b></a> &middot; <a href="#options">Options</a> &middot; <a href="#keys">Keys</a> &middot; <a href="#with-the-rsq-series">With the RSQ series</a> &middot; <a href="#gun-look">Gun Look</a> &middot; <a href="#status">Status</a> &middot; <a href="#credits">Credits</a></p>
 
 | | |
 |---|---|
@@ -213,9 +213,42 @@ All optional. Each is found by name at run time; without it nothing happens and 
 
 <p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
 
+<a name="gun-look"></a>
+### Gun Look: the cube guns
+
+<p align="center"><img src="docs/gunlook_cube_guns.png" alt="GNRC's guns as cube models in GNRC's own colors, side and three-quarter" width="900"></p>
+
+**Options > Gun Look: Cube** (the default) or **Original**. Every gun is built from cubes: the shape is the gun's own model,
+the colors are GNRC's own, each cube taking the nearest color of the gun's pickup voxel in the GNRC voxel pack. Every part
+still moves and hides as before (magazines, slides, bolts, the pump, the barrels, the M203 and its rounds, the minigun's
+ammo box), so reloading works the same in both looks.
+
+| Gun | Cubes | Faces | Animation frames |
+|---|---|---|---|
+| Beretta | 2.0 mm | 11683 | 24 |
+| Assault Rifle | 5.0 mm | 12177 | 29 |
+| M203 | 2.2 mm | 12061 | 29 |
+| Riot Shotgun | 3.9 mm | 11638 | 30 |
+| Double-Barrel | 4.4 mm | 7796 | 46 |
+| Minigun | 2.9 mm | 29900 | 12 |
+| Plasma Rifle | 5.1 mm | 13750 | 26 |
+| Rocket Launcher | 6.8 mm | 11987 | 30 |
+| BFG 9000 | 5.4 mm | 25130 | 14 |
+
+These guns are animated models: every vertex is stored again in every frame, so each cube gun is kept to 1.5 million vertex
+records and a gun over that is built with larger cubes. `tools/gunlook.py` (its table: `tools/gunlook_cfg.py`) makes them;
+`tools/build.py` runs it on every build.
+
+<p align="right"><a href="#contents">contents &uarr;</a></p>
+
+<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+
 <a name="status"></a><img src="../../design/readme_art/heads/gnrc_reloaded/status.gif" alt="Status" height="44">
 
 Version 1.0: `pk3/GNRC_Reloaded_1.0.pk3`, committed 2026-12-14. Open items are in [`../NEXT.md`](../NEXT.md).
+
+Progress, 2026-12-17: Gun Look (the cube guns) built and wired, every option row has its tooltip. Not in the pk3 yet: the
+rig suite has to pass on the new tree first (the build refuses a pk3 without it).
 
 Build it yourself: `python3 tools/gen_gnrc.py`, `python3 tools/build.py`, `python3 tools/compile_check.py out/tree`,
 `python3 tools/suite.py`, then `python3 tools/build.py --pk3`. The build refuses a pk3 without a passing suite.

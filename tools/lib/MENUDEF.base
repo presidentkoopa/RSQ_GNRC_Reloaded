@@ -77,10 +77,18 @@ OptionValue "RSQ_HandTone"
 	16, "Gold"
 	17, "Black Glove"
 }
+OptionValue "RSQGW_GunLook"
+{
+	1, "Cube"
+	0, "Original"
+}
+
 OptionMenu "RSQ_Options"
 {
 	Class "GNRCB_SeriesMenu"	// rows that need an RSQ mod show only when it is loaded (src/zscript/*/seriesmenu.zs)
 	Title "GNRC RELOADED VR 1.0"
+	// tip: Shows your guns built from cubes in GNRC's colors, or as their own models.
+	Option "Gun Look", "rsqgw_gun_look", "RSQGW_GunLook"
 	// tip: Shows your VR hands on the controllers.
 	Option "VR Hands", "rsq_hands", "OnOff"
 	// tip: Changes the color of your VR hands.
