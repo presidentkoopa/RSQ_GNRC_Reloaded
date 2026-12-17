@@ -542,7 +542,7 @@ def main(want_pk3):
 
     # 6b'. GUN LOOK (owner 2026-12-16): every gun mesh's cube twin, its own model slot, RSQGW_GunLook's table (tools/gunlook.py)
     import gunlook
-    gst = gunlook.run(TREE, note); gunlook.zscript(TREE, gst, gunlook.slots(TREE, gst, note), note)
+    gst = gunlook.run(TREE, note); pr = gunlook.slots(TREE, gst, note); gunlook.model_order(TREE, note); gunlook.zscript(TREE, gst, pr, note)
 
     # 6c. the options' tooltip panel (2026-12-15): language.rstips and the panel's icon (graphics/rstip) from the built
     # MENUDEF's "// tip:" lines, by the series' own tools/rsmenu/rstips.py in this set's look (its LOOK entry)
