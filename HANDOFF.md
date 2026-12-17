@@ -27,6 +27,17 @@ pk3: the owner's rule (no rig launch without his permission, 2026-12-17 07:13Z) 
   rounds and the ammo box 2.0). Twins total 117 MB unpacked before the per-gun colour fixes; README has the table.
 - Look notes: some camo-like speckle stays on the Beretta and green flecks on the Plasma Rifle (the textures' own noise,
   snapped to GNRC's few colours). Render: docs/gunlook_cube_guns.png (tools: /tmp-style twinview, frame 'rest').
+- MAIN HAND AND OFF HAND ALWAYS IN THE SAME LOOK (owner 2026-12-17): the look is the player's (rsqgw_gun_look is a user
+  cvar), and RSQGW_GunLook.WorldTick puts that one look, every tic it changes, on everything of that player's that draws a
+  gun mesh: the guns in the inventory, the off-hand copies (RSQ_Off_RSQGW_ARifle / Beretta / DoubleSG / PlasRifle /
+  Riotgun), every psprite caller (both hands' layers), and the held parts RSQ_Hands draws (magazines, rounds, shells).
+  Parts spawned in the world (RSR_GunParts, RSR_DroppedMag, RSB_GunParts, RSB_Round, RSM_SpentCase, RSP_DroppedShell)
+  take the look of the player who spawned them (target / master, else the first player) in WorldThingSpawned.
+  One table (gunlook_table.zs, generated) lists every class and slot; there is no per-hand switch to drift apart.
+- Scope glass: a surface skinned with scope_glass stays the original surface in the twin (the live scope swaps that
+  surface's skin for its camera picture, which needs the surface's own texture coordinates), gets no colour strip and
+  no scaled coordinates; rsq/scope_real.zs asks RSQGW_GunLookTable.GlassSlot for the gun's slot (it used slot 0).
+  GNRC has no scope glass, so this is empty here; WoS's Nova Rifle has one.
 - The Chainsaw, the fists and the grenade are not twinned (not guns; their chain and fingers do not move rigidly).
 
 ## Menu audit (2026-12-17)
