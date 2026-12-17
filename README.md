@@ -129,6 +129,7 @@ Reloaded's page layout: short rows, On / Off.
 
 | Section | Row | Default | What it does |
 |---|---|---|---|
+| | Gun Look | Cube | the guns built from cubes, or Original: their own models ([below](#gun-look)) |
 | | VR Hands | On | your hands on the controllers |
 | | Hand Skin Tone | As Drawn | 17 tones |
 | | HUD Ammo | Both | magazine and reserve, or reserve only |
