@@ -1,7 +1,7 @@
 # GNRC_Reloaded handoff (2026-12-17)
 
 ## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
-- IN PROGRESS: Lego look for the fists, Chainsaw, both grenades (models/bd/Grenade, models/rsqgn) in tools/gunlook_cfg.py;
+- DONE (1.0.2, delivered unlaunched): Lego look for the fists, Chainsaw, both grenades (models/bd/Grenade, models/rsqgn) in tools/gunlook_cfg.py;
   tools/gunlook.py now fits each surface's move with an affine fit from the surface's largest frame, so parts that hide by
   shrinking (the grenade's ring and button) go Lego too. out/tree was wiped by a failed build.py (it clears the tree, then
   needs GNRC's parent at RSQGW_INPUTS/gnrc or /home/claude/src/gnrc, which is not on this machine) and was restored from
