@@ -1,5 +1,19 @@
 # GNRC_Reloaded handoff (2026-12-17)
 
+## 2026-12-19 17:15: 1.0.2 REPLACED IN PLACE, the cube guns ditched (owner 16:57: "Both, and ditch the cube weapons. Update release. No new version number. I have live links on moddb so they need to stay intact"; 17:01 "Rig check the pack before release")
+- The cube Gun Look is out: the pack is the set folder's pack files (1.0 as released, the 12-16 fixes, the impact change
+  below), with no cube twins, no Gun Look row, cvar, handler or table. tools/build.py no longer calls tools/gunlook.py
+  (kept, unused); src/zscript/gnrc/gunlook.zs, the MENUDEF.base row and the CVARINFO.base cvar removed; README section gone.
+- THE BERETTA'S STOCK RELOAD failed on the cube pack (rounds 0 -> 0, never back to Ready) and passes without it: the
+  cube look broke it. BASICS_WITH_SERIES failed only because the suite looks for the series pk3s at <clone's parent>/../pk3
+  (/home/pk3 here), and they were not there.
+- SUITE: PASSED on the tree (8a37d5952e42a9da) and again on the packed file itself (RSQGW_SUITE_PK3=pk3/GNRC_Reloaded_1.0.2.pk3):
+  every gun, BASICS, BASICS_WITH_SERIES (its door lift known-flaky, not gating). One more launch, the pack with RSQ
+  Ballistics, SlowMo, Optimization, Melee and the lighting on the lobby map: no VM abort, no script error but the
+  lighting pack's own texture warnings, this set's impact sounds 0 and RSQ Ballistics' 15 hits.
+- pk3/GNRC_Reloaded_1.0.2.pk3 replaced, and the GitHub release "release" asset of the same name replaced (same name,
+  same tag: the download link is unchanged).
+
 ## 2026-12-19 16:30: the wall impact stands down for RSQ Ballistics (ballistics lane; owner 2026-12-19: "either BD22VR's ballistics will stand down in favor of this (when loaded) or this stands down for it. Same for GNRC", then "we will go with your recommendation on weapon sets stand down", and 16:08 "go on ... gnrc")
 - zscript/rsq/ballistics.zs (BD22 VR's port, build output): BD22 VR 3.0.6.3's three impact changes, copied in by hand,
   word for word. tools/build.py writes the same on its next run from BD22 VR 3.0.6.3 or later; src/ has nothing to change.
@@ -15,7 +29,7 @@
   RSQGW_Beretta "stock reload" (rounds 0 -> 0, the gun never came back to Ready) fails the same on the untouched
   pk3/GNRC_Reloaded_1.0.2.pk3 (RSQGW_SUITE_PK3, Beretta alone); BASICS_WITH_SERIES (the basic grenade and punches do
   not stand down for RSQ Grenade / RSQ Melee) ran against today's series pk3s, not the pinned ones. 1.0.2 was delivered
-  unlaunched, so these may be 1.0.2's. Asked the owner whether to ship 1.0.3 anyway.
+  unlaunched, so these may be 1.0.2's. (Answered at 17:15 above.)
 - To run the suite on a machine like this one: out/tree from the pk3 (Python zipfile), out/tree.sha256 as build.py
   writes it, RSQGW_BASICS_REV=live, PYTHONPATH=<BD22 VR>/tools (handtone_build), RSQ_RIG=<series>/weaponsets/rigws,
   WS_IWAD=doom2.wad, and RSQ_Grenade / RSQ_Melee / RSQ_DistanceGrab pk3s at <clone's parent>/pk3.

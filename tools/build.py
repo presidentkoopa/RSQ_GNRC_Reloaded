@@ -465,7 +465,7 @@ def main(want_pk3):
     # 5. lumps
     H = ['RSVR_HandSync', 'RSQ_PoseHandler', 'RSVR_MeleeHandler', 'RSQ_Handler', 'RSR_ReloadHandler', 'RSB_Handler', 'RSP_Handler', 'RSK_M203Handler', 'RSQ_Muzzle', 'RSQ_HandTone',
          'RSA_Casings', 'RSQ_AmmoHud', 'RSQ_Flick', 'RSQ_Ballistics', 'RSQ_FlashHandler', 'RSQ_PlayerRounds', 'RSQ_ShotFX',
-         'RSQ_Dual', 'RSQ_DualHands', 'RSQ_DualKey', 'RSQ_VoxPickups', 'RSQ_ScopeReal', 'RSQGW_KickKey', 'RSQ_Fists', 'RSQB_GN_ThrowSampler', 'RSQB_GN_Handler', 'RSQB_GN_Scatter', 'RSQGW_Handler', 'RSQ_Switch', 'RSQGW_GunLook']
+         'RSQ_Dual', 'RSQ_DualHands', 'RSQ_DualKey', 'RSQ_VoxPickups', 'RSQ_ScopeReal', 'RSQGW_KickKey', 'RSQ_Fists', 'RSQB_GN_ThrowSampler', 'RSQB_GN_Handler', 'RSQB_GN_Scatter', 'RSQGW_Handler', 'RSQ_Switch']
     wr('MAPINFO.rsq', 'gameinfo\n{\n\tPlayerClasses = "RSQGW_Player"\n\tAddEventHandlers = %s\n}\n' % ', '.join('"%s"' % h for h in H))
     dc = ['user bool rsq_dual_start = true;\t// Start With Two Pistols'] + ['user bool rsq_dual_%d = %s;\t// dual %s' % (k, 'true' if d[5] else 'false', d[4]) for k, d in enumerate(D)]
     wr('CVARINFO.rsq', rd(os.path.join(HERE, 'lib/CVARINFO.base')) + '\n'.join(dc) + '\n')
@@ -540,9 +540,7 @@ def main(want_pk3):
     import ownname
     ownname.run(TREE, 'GNRCB', note)
 
-    # 6b'. GUN LOOK (owner 2026-12-16): every gun mesh's cube twin, its own model slot, RSQGW_GunLook's table (tools/gunlook.py)
-    import gunlook
-    gst = gunlook.run(TREE, note); pr = gunlook.slots(TREE, gst, note); gunlook.model_order(TREE, note); gunlook.zscript(TREE, gst, pr, note)
+    # 6b'. GUN LOOK: REMOVED 2026-12-19 (owner: "ditch the cube weapons"). tools/gunlook*.py are kept, not called.
 
     # 6c. the options' tooltip panel (2026-12-15): language.rstips and the panel's icon (graphics/rstip) from the built
     # MENUDEF's "// tip:" lines, by the series' own tools/rsmenu/rstips.py in this set's look (its LOOK entry)
