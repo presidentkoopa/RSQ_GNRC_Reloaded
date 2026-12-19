@@ -11,8 +11,9 @@
   every gun, BASICS, BASICS_WITH_SERIES (its door lift known-flaky, not gating). One more launch, the pack with RSQ
   Ballistics, SlowMo, Optimization, Melee and the lighting on the lobby map: no VM abort, no script error but the
   lighting pack's own texture warnings, this set's impact sounds 0 and RSQ Ballistics' 15 hits.
-- pk3/GNRC_Reloaded_1.0.2.pk3 replaced, and the GitHub release "release" asset of the same name replaced (same name,
-  same tag: the download link is unchanged).
+- pk3/GNRC_Reloaded_1.0.2.pk3 replaced in the repo. THE GITHUB RELEASE WAS NOT CHANGED: this session may not create,
+  edit or delete releases (HTTP 403). Its asset GNRC_Reloaded_1.0.2.pk3 (id 897086272, 57,999,254 bytes) is still the
+  cube pack; the owner replaces it by hand with the same file name (the tag "release" and the name keep the link).
 
 ## 2026-12-19 16:30: the wall impact stands down for RSQ Ballistics (ballistics lane; owner 2026-12-19: "either BD22VR's ballistics will stand down in favor of this (when loaded) or this stands down for it. Same for GNRC", then "we will go with your recommendation on weapon sets stand down", and 16:08 "go on ... gnrc")
 - zscript/rsq/ballistics.zs (BD22 VR's port, build output): BD22 VR 3.0.6.3's three impact changes, copied in by hand,
