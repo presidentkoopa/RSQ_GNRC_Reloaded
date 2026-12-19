@@ -1,5 +1,25 @@
 # GNRC_Reloaded handoff (2026-12-17)
 
+## 2026-12-19 16:30: the wall impact stands down for RSQ Ballistics (ballistics lane; owner 2026-12-19: "either BD22VR's ballistics will stand down in favor of this (when loaded) or this stands down for it. Same for GNRC", then "we will go with your recommendation on weapon sets stand down", and 16:08 "go on ... gnrc")
+- zscript/rsq/ballistics.zs (BD22 VR's port, build output): BD22 VR 3.0.6.3's three impact changes, copied in by hand,
+  word for word. tools/build.py writes the same on its next run from BD22 VR 3.0.6.3 or later; src/ has nothing to change.
+  1. StoodDown(): with RSQ Ballistics loaded and its service answering "owns.impacts" 1 (its Wall Impacts row, default
+     RSQ Ballistics), this set's impact (chips, dust, the material's sound, the ricochet, the light) stands down.
+  2. The silent impact: with True Bullets on, a round's DamagePosition is behind its AttackPos and the trace found
+     nothing, so no impact at all was made. The round's own angle and pitch now.
+  3. One impact sound and light a tic for each hand of each player (a shotgun's nine pellets made nine of each).
+- Rig, the lobby map (RSQ_UBQSeries TestRig/ballistics/make_lobby.py), this tree + RSQ_Ballistics.pk3, the rifle at a
+  screen and a wood wall: Wall Impacts = RSQ Ballistics: this set's impact sounds 0, RSQ Ballistics' 23. Wall Impacts =
+  Weapon Set: this set's 16. No VM abort. compile_check.py: reached MAP01, 0 errors.
+- SUITE (tools/suite.py, this tree): NOT PASSED, so NO pk3 was made (rule 4). Two failures, both NOT from this change:
+  RSQGW_Beretta "stock reload" (rounds 0 -> 0, the gun never came back to Ready) fails the same on the untouched
+  pk3/GNRC_Reloaded_1.0.2.pk3 (RSQGW_SUITE_PK3, Beretta alone); BASICS_WITH_SERIES (the basic grenade and punches do
+  not stand down for RSQ Grenade / RSQ Melee) ran against today's series pk3s, not the pinned ones. 1.0.2 was delivered
+  unlaunched, so these may be 1.0.2's. Asked the owner whether to ship 1.0.3 anyway.
+- To run the suite on a machine like this one: out/tree from the pk3 (Python zipfile), out/tree.sha256 as build.py
+  writes it, RSQGW_BASICS_REV=live, PYTHONPATH=<BD22 VR>/tools (handtone_build), RSQ_RIG=<series>/weaponsets/rigws,
+  WS_IWAD=doom2.wad, and RSQ_Grenade / RSQ_Melee / RSQ_DistanceGrab pk3s at <clone's parent>/pk3.
+
 ## UNDONE (next session, 2026-12-17 05:00; owner's order: GNRC, WoS, then the rest)
 - DONE (1.0.2, delivered unlaunched): Lego look for the fists, Chainsaw, both grenades (models/bd/Grenade, models/rsqgn) in tools/gunlook_cfg.py;
   tools/gunlook.py now fits each surface's move with an affine fit from the surface's largest frame, so parts that hide by
