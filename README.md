@@ -1,33 +1,76 @@
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_title.gif" alt="Led's Generic Weapon Mod, rebuilt in ZScript for VR"></p>
+# RSQ GNRC Reloaded
 
-<p align="center"><b>Doom's arsenal, in your hands. Every mag dropped, every shell pumped, every barrel snapped shut by you.</b></p>
+**Led's Generic Weapon Mod, rebuilt in 3D for VR.** Doom's arsenal, and every mag, shell and barrel is yours to work. Two hands, real reloads, [QuestZDoom 17.3](https://github.com/emawind84/QuestZDoom).
 
-<a name="contents"></a>
-<p align="center"><img src="../../design/readme_art/cards/gnrc_armoury.png" alt="Every weapon in the set, by slot"></p>
+![The whole set](pictures/hero.jpg)
 
-<p align="center"><a href="#install"><b>Install</b></a> &middot; <a href="#the-guns"><b>The guns</b></a> &middot; <a href="#reloading"><b>Reloading</b></a> &middot; <a href="#in-vr"><b>In VR</b></a> &middot; <a href="#options">Options</a> &middot; <a href="#keys">Keys</a> &middot; <a href="#with-the-rsq-series">With the RSQ series</a> &middot; <a href="#status">Status</a> &middot; <a href="#credits">Credits</a></p>
+**[Download 1.0.2](https://github.com/presidentkoopa/RSQ_GNRC_Reloaded/raw/main/pk3/GNRC_Reloaded_1.0.2.pk3)** and load it with your `doom2.wad` or `doom.wad`.
 
-| | |
-|---|---|
-| **Download** | [GNRC_Reloaded_1.0.pk3](https://github.com/presidentkoopa/RSQ_UBQSeries/raw/main/pk3/GNRC_Reloaded_1.0.pk3) (33 MB) |
-| **Plays on** | QuestZDoom 17.3, on Doom II, Doom or Freedoom. No engine changes, no ACS. |
-| **Needs** | Nothing else. The [RSQ UBQ Series](../../README.md) mods are optional; the ones it knows are picked up by name ([below](#with-the-rsq-series)). |
-| **What it is** | Led's Generic Weapon Mod, rebuilt in ZScript for VR on QuestZDoom. |
+## The guns
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+### Chainsaw
 
-- **Two guns, two hands.** You start with a Beretta in each fist, and the Dual Wield key puts a second copy of your gun in the off hand.
-- **Every reload is yours.** Drop the mag, slap a new one in, rack it. Feed the Riot Shotgun shell by shell, then pump. Break the Double-Barrel open and snap it shut.
-- **Pick your fight.** The Assault Rifle flips between full auto and burst. The Plasma Rifle charges a rail that punches 250 to 350. Bolt a launcher under the rifle and lob grenades with your off hand.
-- **Felt, not shaken.** No screen kick, no recoil sway. Explosions land in your hands instead.
-- **Vanilla+ to the bone.** Doom's slots, shells, rockets, cells and BFG. It plays with Doom's monsters or any monster mod you throw at it.
+![Chainsaw](pictures/chainsaw.jpg)
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+### Beretta
 
-<a name="install"></a><img src="../../design/readme_art/heads/gnrc_reloaded/install.gif" alt="Install" height="44">
+![Beretta](pictures/beretta.jpg)
+
+### Assault Rifle
+
+![Assault Rifle](pictures/assault_rifle.jpg)
+
+### Riot Shotgun
+
+![Riot Shotgun](pictures/riot_shotgun.jpg)
+
+### Double-Barrel
+
+![Double-Barrel](pictures/double_barrel.jpg)
+
+### Minigun
+
+![Minigun](pictures/minigun.jpg)
+
+### Rocket Launcher
+
+![Rocket Launcher](pictures/rocket_launcher.jpg)
+
+### Plasma Rifle
+
+![Plasma Rifle](pictures/plasma_rifle.jpg)
+
+### BFG 9000
+
+![BFG 9000](pictures/bfg_9000.jpg)
+
+### Frag
+
+![Frag](pictures/frag.jpg)
+
+## The rest
+
+- **A Beretta in each fist** from the start.
+- **Load by hand**, or let the gun do it.
+- **Led's numbers, or Doom's.** One switch.
+- **A frag you throw with your arm.** Pull the pin with your hand or your teeth, cook it, throw it. Or shoot it.
+- **Felt, not shaken.** No screen kick. Explosions land in your hands.
+- **True Bullets.** Rounds you can see fly.
+- **Ballistics.** Stock, Low or Max.
+
+---
+
+## Technical details
+
+The pictures are drawn from the pack's own models, not taken in the game. 1.0.2 is the newest version, and it passed the full test on the rig. No headset test is on record.
+
+Load only one weapon mod at a time: not with Brutal Doom, not with Weapons of Saturn. Every setting is under **Options > GNRC Reloaded VR**.
+
+<details>
+<summary><a name="install"></a><b>Load order</b></summary>
 
 ```
-doom2.wad  ->  your monster mod (optional)  ->  GNRC_Reloaded_1.0.pk3  ->  HUDs, effects, RSQ series pk3s
+doom2.wad  ->  your monster mod (optional)  ->  GNRC_Reloaded_1.0.2.pk3  ->  HUDs, effects, RSQ series pk3s
 ```
 
 - **Load only one weapon mod.** Not with Brutal Doom, not with WoS Reloaded.
@@ -37,14 +80,13 @@ doom2.wad  ->  your monster mod (optional)  ->  GNRC_Reloaded_1.0.pk3  ->  HUDs,
 - **You start with two pistols,** one in each hand (Start With Two Pistols, on).
 - **Every gun comes loaded** the first time you pick it up.
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
-
-<a name="the-guns"></a><img src="../../design/readme_art/heads/gnrc_reloaded/the-guns.gif" alt="The guns" height="44">
+<details>
+<summary><a name="the-guns"></a><a name="contents"></a><b>How each gun works</b></summary>
 
 Numbers from the code (`zscript/gnrc/*.zs`, magazines in `ammo.zs`). "10 + 1" means ten in the magazine and one in the
-chamber. These are Led's numbers; **Vanilla Damage** switches to Doom's ([Options](#options)).
+chamber. These are Led's numbers; **Vanilla Damage** switches to Doom's.
 
 | Slot | Gun | Fire | Alt fire | Holds |
 |---|---|---|---|---|
@@ -58,7 +100,7 @@ chamber. These are Led's numbers; **Vanilla Damage** switches to Doom's ([Option
 | 5 | **Rocket Launcher** | Doom's rocket hit, faster flight | - | 5 rockets |
 | 6 | **Plasma Rifle** | bolts | a charged rail (20 cells, 250-350 damage) from the barrel | 60 cells |
 | 7 | **BFG 9000** | a 23-tic charge, then Doom's BFG ball (40 cells) | - | no magazine: fires from your cells |
-| 0 | **Frag** | the set's own hand grenade ([below](#the-grenade)) | - | 8 (16 with a backpack) |
+| 0 | **Frag** | the set's own hand grenade  | - | 8 (16 with a backpack) |
 
 - **The Assault Rifle** replaces nothing. It turns up now and then in place of a clip, and more often in place of a
   box of bullets (`gnrc_actors.gen.zs`).
@@ -68,15 +110,14 @@ chamber. These are Led's numbers; **Vanilla Damage** switches to Doom's ([Option
 - **An empty gun** starts its reload on a trigger pull if you have rounds. Otherwise it clicks.
 - **No recoil and no screen kick.** **Explosions are felt in your hands**, never as a shaking view (`handler.zs`
   RSQGW_Blast).
-- The guns wear BD22 VR Reloaded's meshes and hands (`zscript/rsq/alias.zs`).
+- The guns wear RSQ Brutal Doom Reloaded's meshes and hands (`zscript/rsq/alias.zs`).
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+<details>
+<summary><a name="reloading"></a><b>Reloading</b></summary>
 
-<a name="reloading"></a><img src="../../design/readme_art/heads/gnrc_reloaded/reloading.gif" alt="Reloading" height="44">
-
-**By hand, in VR** (VR Reloading, on). BD22 VR Reloaded's own reload (`zscript/rsr/`):
+**By hand, in VR** (VR Reloading, on). RSQ Brutal Doom Reloaded's own reload (`zscript/rsr/`):
 
 | How | Guns |
 |---|---|
@@ -97,11 +138,10 @@ chamber. These are Led's numbers; **Vanilla Damage** switches to Doom's ([Option
 - **A shot fired down at your feet never hits you.**
 - **Out of VR, or with VR Reloading off,** each gun runs GNRC's own reload on the reload button.
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
-
-<a name="in-vr"></a><img src="../../design/readme_art/heads/gnrc_reloaded/in-vr.gif" alt="In VR" height="44">
+<details>
+<summary><a name="in-vr"></a><a name="the-grenade"></a><b>Two hands, fists and the grenade</b></summary>
 
 - **Two hands on a gun** (off hand near it) steadies it. With Two-Hand Shotguns on, it tightens the pellets too.
 - **Punches:** jab, hook and uppercut with either free fist. An uppercut kicks a barrel away. **Pistol whip** with
@@ -109,22 +149,21 @@ chamber. These are Led's numbers; **Vanilla Damage** switches to Doom's ([Option
 - **Lift a door** with your palm on it: with RSQ Melee loaded (the door lift is Melee's).
 - **Quick Kick** on its key, any time a gun is up, even mid-reload.
 - **Dual wield:** the **Dual Wield** key, or BD22's Dual button (+user3), puts the held gun's second copy in the off
-  hand, or gives the hand back. Pistol and Assault Rifle are on; Plasma Rifle, Riot Shotgun and Double-Barrel can be
-  switched on (Dual Wield page). Switch the main hand to another weapon and the second pistol is put away by itself.
+  hand, or gives the hand back. Pistol, Assault Rifle, Plasma Rifle, Riot Shotgun and Double-Barrel are all on
+  (Dual Wield page). Switch the main hand to another weapon and the second pistol is put away by itself.
 
-<a name="the-grenade"></a>**The grenade** is the set's own (`zscript/gnrcb/`, the Frag only): pull the pin with the
+**The grenade** is the set's own (`zscript/gnrcb/`, the Frag only): pull the pin with the
 other hand or your teeth, cook it, throw it with your arm. You start with 3 and carry up to 8 (16 with a backpack).
 Maps get a few extra grenades scattered beside their items. Shoot a thrown grenade and it goes off. Its blast is RSQ
 Grenade's: flames, embers, shrapnel, smoke columns and a flare. With RSQ_Grenade.pk3 loaded, this one stands down
 for it.
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+<details>
+<summary><a name="options"></a><b>Every option</b></summary>
 
-<a name="options"></a><img src="../../design/readme_art/heads/gnrc_reloaded/options.gif" alt="Options" height="44">
-
-**Options > GNRC Reloaded VR** (`MENUDEF.rsq`; defaults from `CVARINFO.rsq` and `CVARINFO.gnrcbgn`). BD22 VR
+**Options > GNRC Reloaded VR** (`MENUDEF.rsq`; defaults from `CVARINFO.rsq` and `CVARINFO.gnrcbgn`). RSQ Brutal Doom
 Reloaded's page layout: short rows, On / Off.
 
 | Section | Row | Default | What it does |
@@ -175,11 +214,10 @@ how Doom balances it. Bullet, pellet and bolt damage is rolled the way Doom roll
 | Chainsaw | about 144 a second | about 96 a second |
 | BFG 9000 | Doom's BFG ball | unchanged |
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
-
-<a name="keys"></a><img src="../../design/readme_art/heads/gnrc_reloaded/keys.gif" alt="Keys" height="44">
+<details>
+<summary><a name="keys"></a><b>Keys</b></summary>
 
 **Options > Customize Controls** (`KEYCONF.rsq`, `KEYCONF.gnrcbgn`):
 
@@ -187,13 +225,12 @@ how Doom balances it. Bullet, pellet and bolt damage is rolled the way Doom roll
 - **Grenade:** Quick Grenade (throws one without drawing it).
 - BD22's Dual button (+user3) works as the Dual Wield key.
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+<details>
+<summary><a name="with-the-rsq-series"></a><b>Works with</b></summary>
 
-<a name="with-the-rsq-series"></a><img src="../../design/readme_art/heads/gnrc_reloaded/with-the-rsq-series.gif" alt="With the RSQ series" height="44">
-
-All optional. Each is found by name at run time; without it nothing happens and nothing breaks.
+From the [RSQ series](https://github.com/presidentkoopa/RSQ_UBQSeries). All optional. Each is found by name at run time; without it nothing happens and nothing breaks.
 
 | Mod | What changes |
 |---|---|
@@ -209,32 +246,30 @@ All optional. Each is found by name at run time; without it nothing happens and 
 | RSQ SlowMo | the grenade's slow-motion rows |
 | RSQ Gun Bonsai VR | its HUD replaces the set's ammo and health row |
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+</details>
 
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
+<details>
+<summary><a name="status"></a><b>Building it</b></summary>
 
-<a name="status"></a><img src="../../design/readme_art/heads/gnrc_reloaded/status.gif" alt="Status" height="44">
+```
+python3 tools/gen_gnrc.py
+python3 tools/build.py
+python3 tools/compile_check.py out/tree
+python3 tools/suite.py
+python3 tools/build.py --pk3
+```
 
-Version 1.0: `pk3/GNRC_Reloaded_1.0.pk3`, committed 2026-12-14. Open items are in [`../NEXT.md`](../NEXT.md).
+The build refuses a pk3 without a passing test.
 
-2026-12-19: `pk3/GNRC_Reloaded_1.0.2.pk3` and the GitHub release's file of the same name were replaced in place, version
-unchanged (owner: "ditch the cube weapons ... no new version number"): the cube Gun Look is gone, the guns are their own
-models again, and the wall impact gives way to RSQ Ballistics when it is loaded. The rig suite passed on this exact pack.
+</details>
 
-Build it yourself: `python3 tools/gen_gnrc.py`, `python3 tools/build.py`, `python3 tools/compile_check.py out/tree`,
-`python3 tools/suite.py`, then `python3 tools/build.py --pk3`. The build refuses a pk3 without a passing suite.
+<a name="credits"></a>
 
-<p align="right"><a href="#contents">contents &uarr;</a></p>
-
-<p align="center"><img src="../../design/readme_art/mods/gnrc_reloaded_divider.png" alt=""></p>
-
-<a name="credits"></a><img src="../../design/readme_art/heads/gnrc_reloaded/credits.gif" alt="Credits" height="44">
+## Credits
 
 - **Led's Generic Weapon Mod** (LedIris) and everyone in [`CREDITS_GNRC.txt`](CREDITS_GNRC.txt), Weapons of Saturn's
   resources among them.
 - **BD22 VR Reloaded** (presidentkoopa): the VR systems, the gun meshes, the hands, the reloads.
 - **Pickups:** the GNRC voxel pack.
 - **ijon's Dakka:** code in the bullet effects ([`LICENSE_Dakka_WTFPL.txt`](LICENSE_Dakka_WTFPL.txt)).
-- Coded by agentic Claude, directed by presidentkoopa.
-
-<p align="right"><a href="#contents">contents &uarr;</a></p>
+- Directed by PresidentKoopa. Coded by Claude.
